@@ -1,0 +1,40 @@
+{
+  "input": "01-street.jpg",
+  "image_size_px": [
+    900,
+    1200
+  ],
+  "device": "cpu",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu",
+    "pillow": "13.0.0",
+    "threads": 4,
+    "detection_weights": "FasterRCNN_ResNet50_FPN_Weights.COCO_V1",
+    "segmentation_weights": "DeepLabV3_ResNet50_Weights.COCO_WITH_VOC_LABELS_V1"
+  },
+  "score_threshold": 0.5,
+  "detections": [
+    {
+      "class": "person",
+      "score": 0.999199,
+      "box_xyxy": [
+        201,
+        219,
+        516,
+        1168
+      ]
+    }
+  ],
+  "person_mask_percent": 16.82,
+  "segmentation_classes_px": {
+    "__background__": 882698,
+    "boat": 15649,
+    "person": 181653
+  },
+  "seconds": {
+    "detection": 1.214,
+    "segmentation": 1.406
+  }
+}

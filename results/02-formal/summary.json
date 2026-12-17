@@ -1,0 +1,69 @@
+{
+  "input": "02-formal.jpg",
+  "image_size_px": [
+    1200,
+    800
+  ],
+  "device": "cpu",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu",
+    "pillow": "13.0.0",
+    "threads": 4,
+    "detection_weights": "FasterRCNN_ResNet50_FPN_Weights.COCO_V1",
+    "segmentation_weights": "DeepLabV3_ResNet50_Weights.COCO_WITH_VOC_LABELS_V1"
+  },
+  "score_threshold": 0.5,
+  "detections": [
+    {
+      "class": "person",
+      "score": 0.996435,
+      "box_xyxy": [
+        31,
+        0,
+        721,
+        762
+      ]
+    },
+    {
+      "class": "tie",
+      "score": 0.994575,
+      "box_xyxy": [
+        248,
+        137,
+        360,
+        672
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.781038,
+      "box_xyxy": [
+        8,
+        432,
+        232,
+        785
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.507037,
+      "box_xyxy": [
+        0,
+        175,
+        260,
+        751
+      ]
+    }
+  ],
+  "person_mask_percent": 49.71,
+  "segmentation_classes_px": {
+    "__background__": 482794,
+    "person": 477206
+  },
+  "seconds": {
+    "detection": 1.313,
+    "segmentation": 1.61
+  }
+}

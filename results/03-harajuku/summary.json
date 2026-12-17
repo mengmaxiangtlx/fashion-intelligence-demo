@@ -1,0 +1,149 @@
+{
+  "input": "03-harajuku.jpg",
+  "image_size_px": [
+    1200,
+    800
+  ],
+  "device": "cpu",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu",
+    "pillow": "13.0.0",
+    "threads": 4,
+    "detection_weights": "FasterRCNN_ResNet50_FPN_Weights.COCO_V1",
+    "segmentation_weights": "DeepLabV3_ResNet50_Weights.COCO_WITH_VOC_LABELS_V1"
+  },
+  "score_threshold": 0.5,
+  "detections": [
+    {
+      "class": "person",
+      "score": 0.999646,
+      "box_xyxy": [
+        209,
+        218,
+        414,
+        790
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.999531,
+      "box_xyxy": [
+        0,
+        167,
+        199,
+        792
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.997889,
+      "box_xyxy": [
+        383,
+        113,
+        873,
+        798
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.983698,
+      "box_xyxy": [
+        1107,
+        237,
+        1199,
+        799
+      ]
+    },
+    {
+      "class": "handbag",
+      "score": 0.971288,
+      "box_xyxy": [
+        551,
+        476,
+        769,
+        686
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.97038,
+      "box_xyxy": [
+        808,
+        263,
+        973,
+        731
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.931996,
+      "box_xyxy": [
+        953,
+        272,
+        1096,
+        785
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.893327,
+      "box_xyxy": [
+        1015,
+        294,
+        1141,
+        797
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.877078,
+      "box_xyxy": [
+        427,
+        243,
+        538,
+        384
+      ]
+    },
+    {
+      "class": "handbag",
+      "score": 0.730229,
+      "box_xyxy": [
+        121,
+        409,
+        202,
+        549
+      ]
+    },
+    {
+      "class": "handbag",
+      "score": 0.664115,
+      "box_xyxy": [
+        969,
+        392,
+        1063,
+        654
+      ]
+    },
+    {
+      "class": "backpack",
+      "score": 0.570872,
+      "box_xyxy": [
+        459,
+        323,
+        746,
+        597
+      ]
+    }
+  ],
+  "person_mask_percent": 50.54,
+  "segmentation_classes_px": {
+    "__background__": 474820,
+    "person": 485180
+  },
+  "seconds": {
+    "detection": 1.351,
+    "segmentation": 1.537
+  }
+}

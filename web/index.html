@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>织镜 · 时尚图像解析工作台</title>
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="data:,">
+<script src="/studio.js" defer></script>
+</head>
+<body>
+<header><div class="wrap line">
+  <svg class="brand" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#087968"/><g stroke="#fff" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13V9h5m12 0h5v4M9 27v4h5m12 0h5v-4"/><path d="M9 20l11-7 11 7-11 7Z" stroke="#91f6d2"/><circle cx="20" cy="20" r="2" fill="white" stroke="none"/></g></svg>
+  <strong class="word">织镜</strong><i></i><h1>时尚图像解析工作台</h1>
+  <span class="push status"><b></b>本地运行 <span>CPU</span></span>
+  <button id="help" data-icon="help">使用说明</button>
+</div></header>
+<main class="wrap">
+  <div class="line toolbar">
+    <input hidden type="file" accept="image/jpeg,image/png,image/webp,image/bmp" id="file">
+    <button id="upload" class="primary" data-icon="upload">上传图片</button>
+    <i></i><span class="muted sampleTitle">示例图片</span><div id="samples" class="line"></div>
+    <button id="run" class="push outline" data-icon="refresh">重新解析</button>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div class="main">
+    <section class="viewer panel">
+      <nav id="tabs" aria-label="解析步骤"></nav>
+      <div id="stage">
+        <div id="photo">
+          <canvas id="result" aria-label="图像解析结果"></canvas>
+          <div id="before"><img id="source" draggable="false" alt="输入图像"></div>
+          <span id="leftLabel" class="tag">原图</span><span id="rightLabel" class="tag">叠加结果</span>
+          <div id="curtain" role="slider" tabindex="0" aria-label="原图对比位置" aria-valuemin="0" aria-valuemax="100"><span data-icon="compare"></span></div>
+        </div>
+        <span id="progress" role="status" hidden></span>
+        <div id="drop" hidden>松开鼠标，解析这张图片</div>
+      </div>
+      <div class="line tools">
+        <span data-icon="image" id="name"></span><span id="size"></span>
+        <button id="compare" class="push" aria-pressed="true"><span></span>对比原图</button>
+        <i></i><button id="expand" data-icon="expand" title="放大查看" aria-label="放大查看"></button>
+      </div>
+    </section>
+    <section class="panel explainer line">
+      <div><div class="line heading"><span id="step"></span><h2 id="caption"></h2></div><p id="description"></p></div>
+      <button class="outline push" id="play" data-icon="play">逐步演示</button>
+    </section>
+    <aside class="panel">
+      <div class="line title"><h2>解析结果</h2><span class="push badge" id="badge"></span></div>
+      <div class="stats">
+        <div>人物框<strong id="people">—</strong></div><div>配饰框<strong id="items">—</strong></div><div>人物覆盖率<strong id="coverage">—</strong></div>
+      </div>
+      <section class="controls">
+        <div class="line"><h3 data-icon="settings">显示参数</h3><button class="push" id="reset" data-icon="reset">重置</button></div>
+        <label for="score">检测阈值 <output id="threshold"></output></label>
+        <input type="range" min="50" max="100" value="50" id="score">
+        <label for="opacity">掩码不透明度 <output id="alpha"></output></label>
+        <input type="range" min="0" max="100" value="38" id="opacity">
+      </section>
+      <section class="objects">
+        <div class="line"><h3 data-icon="box">检测明细</h3><span id="count"></span><span class="push muted">置信分数</span></div>
+        <div id="list"></div>
+      </section>
+      <div class="export">
+        <button id="save" class="primary" data-icon="download">导出结果</button>
+        <button id="json" class="outline" data-icon="code" title="导出当前阈值下的 JSON 记录">JSON</button>
+      </div>
+    </aside>
+  </div>
+  <footer class="line"><span data-icon="shield">图片仅在本机处理</span><span class="push">Faster R-CNN &nbsp; + &nbsp; DeepLabV3</span></footer>
+</main>
+<dialog id="guide">
+  <div class="line"><h2>使用说明</h2><button id="close" class="push" data-icon="close" aria-label="关闭"></button></div>
+  <h3>选择一张照片</h3><p>点击示例可直接查看论文实测记录。点击“重新解析”会重新运行两套模型。也可以拖入、粘贴或上传 JPG、PNG、WebP、BMP 照片，最大 20 MB 和 3200 万像素。长边超过 2048 像素时等比缩小。首次加载可能需要下载约 320 MB 的权重。</p>
+  <h3>查看解析过程</h3><p>选择任一步骤，或点击“逐步演示”按顺序播放。拖动图中分隔线对照原图。目标检测与语义分割分别读取同一张图，白色掩码包含可见人物的衣着、皮肤和头发，不能区分上衣、裤子等单品。</p>
+  <h3>核对与导出</h3><p>检测阈值从 0.50 开始，只筛选检测框。人物框可能重复，人物覆盖率指全图中被标为人物的像素比例。点击明细可聚焦单个框，再点一次取消。“导出结果”保存当前步骤的完整 PNG，不含对比线。JSON 保存当前阈值下的所有检测框和分割统计。</p>
+  <a href="/sources" target="_blank" rel="noopener">查看示例图片作者及许可 ↗</a>
+</dialog>
+</body></html>

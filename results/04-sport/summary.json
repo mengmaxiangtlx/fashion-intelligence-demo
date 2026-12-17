@@ -1,0 +1,91 @@
+{
+  "input": "04-sport.jpg",
+  "image_size_px": [
+    800,
+    1200
+  ],
+  "device": "cpu",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu",
+    "pillow": "13.0.0",
+    "threads": 4,
+    "detection_weights": "FasterRCNN_ResNet50_FPN_Weights.COCO_V1",
+    "segmentation_weights": "DeepLabV3_ResNet50_Weights.COCO_WITH_VOC_LABELS_V1"
+  },
+  "score_threshold": 0.5,
+  "detections": [
+    {
+      "class": "person",
+      "score": 0.998322,
+      "box_xyxy": [
+        709,
+        741,
+        799,
+        1101
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.997185,
+      "box_xyxy": [
+        309,
+        224,
+        654,
+        1151
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.994854,
+      "box_xyxy": [
+        599,
+        738,
+        683,
+        1092
+      ]
+    },
+    {
+      "class": "handbag",
+      "score": 0.584338,
+      "box_xyxy": [
+        503,
+        318,
+        622,
+        531
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.565478,
+      "box_xyxy": [
+        670,
+        838,
+        722,
+        902
+      ]
+    },
+    {
+      "class": "person",
+      "score": 0.525648,
+      "box_xyxy": [
+        263,
+        955,
+        307,
+        1048
+      ]
+    }
+  ],
+  "person_mask_percent": 20.16,
+  "segmentation_classes_px": {
+    "__background__": 744068,
+    "chair": 7013,
+    "person": 193580,
+    "pottedplant": 15339
+  },
+  "seconds": {
+    "detection": 1.304,
+    "segmentation": 1.511
+  }
+}
